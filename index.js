@@ -66,10 +66,30 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
-// CREATE: receive a new expense from the form
-app.post("/api/expenses", (req, res) => {
+// CREATE: save a new expense from the form
+app.post("/api/expenses", async (req, res) => {
   console.log("Received from form:", req.body);
-  res.json({ message: "Data received" });
+
+  // 1. Check the data
+  const error = validateExpense(req.body);
+  if (error) {
+    return res.status(400).json({ message: error });
+  }
+
+  // 2. Pick only the fields we want to save
+  const expense = {
+    title: req.body.title.trim(),
+    amount: Number(req.body.amount),
+    category: req.body.category,
+    date: req.body.date, // saved as "YYYY-MM-DD"
+    note: req.body.note || "",
+    createdAt: new Date(),
+  };
+
+  // 3. Save it in MongoDB (like INSERT INTO expenses)
+  const result = await expensesCollection.insertOne(expense);
+
+  res.status(201).json({ message: "Expense added", id: result.insertedId });
 });
 
 // Connect to MongoDB
