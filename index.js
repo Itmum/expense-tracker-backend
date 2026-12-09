@@ -100,7 +100,14 @@ app.post("/api/expenses", async (req, res) => {
 
 // DELETE: remove one expense by its id
 app.delete("/api/expenses/:id", async (req, res) => {
-  await expensesCollection.deleteOne({ _id: new ObjectId(req.params.id) });
+  const { id } = req.params;
+  const result = await expensesCollection.deleteOne({ _id: new ObjectId(id) });
+
+  // Nothing was deleted, so the id does not exist
+  if (result.deletedCount === 0) {
+    return res.status(404).json({ message: "Expense not found" });
+  }
+
   res.json({ message: "Expense deleted" });
 });
 
