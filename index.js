@@ -105,6 +105,17 @@ app.delete("/api/expenses/:id", async (req, res) => {
   res.json({ message: "Expense deleted" });
 });
 
+// UPDATE: change one expense by its id
+app.patch("/api/expenses/:id", async (req, res) => {
+  const { id } = req.params;
+  const updatedData = req.body;
+  const result = await expensesCollection.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: updatedData }
+  );
+  res.json(result);
+});
+
 // Connect to MongoDB
 connectToMongoDB();
 
