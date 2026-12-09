@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import mongoose from "mongoose";
+import { connectToMongoDB } from "./db.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -14,15 +14,10 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
-// Connect to MongoDB (pattern from the Mongoose docs)
-main().catch((err) => console.log(err));
+// Connect to MongoDB
+connectToMongoDB();
 
-async function main() {
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log("MongoDB connected");
-}
-
-// Start the server (pattern from the Express docs)
+// Start the server
 app.listen(port, () => {
   console.log(`Expense tracker listening on port ${port}`);
 });
