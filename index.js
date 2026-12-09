@@ -66,9 +66,27 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
-// READ: get all expenses, newest date first
+// READ: get expenses, newest date first
+// Optional filters: /api/expenses?category=Food&from=2026-12-01&to=2026-12-31
 app.get("/api/expenses", async (req, res) => {
-  const expenses = await expensesCollection.find().sort({ date: -1 }).toArray();
+  const { category, from, to } = req.query;
+
+  // Build the filter step by step (like a WHERE clause)
+  const filter = {};
+  if (category) {
+    filter.category = category;
+  }
+  if (from || to) {
+    filter.date = {};
+  }
+  if (from) {
+    filter.date.$gte = from; // date >= from
+  }
+  if (to) {
+    filter.date.$lte = to; // date <= to
+  }
+
+  const expenses = await expensesCollection.find(filter).sort({ date: -1 }).toArray();
   res.json(expenses);
 });
 
