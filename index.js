@@ -66,6 +66,12 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
+// READ: get all expenses, newest date first
+app.get("/api/expenses", async (req, res) => {
+  const expenses = await expensesCollection.find().sort({ date: -1 }).toArray();
+  res.json(expenses);
+});
+
 // CREATE: save a new expense from the form
 app.post("/api/expenses", async (req, res) => {
   console.log("Received from form:", req.body);
