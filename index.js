@@ -66,6 +66,12 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
+// CREATE: receive a new expense from the form
+app.post("/api/expenses", (req, res) => {
+  console.log("Received from form:", req.body);
+  res.json({ message: "Data received" });
+});
+
 // Connect to MongoDB
 connectToMongoDB();
 
