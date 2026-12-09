@@ -14,15 +14,15 @@ app.get("/", (req, res) => {
   res.send("Expense Tracker API is running");
 });
 
-// Connect to MongoDB first, then start the server
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB connected");
-    app.listen(port, () => {
-      console.log(`Expense tracker listening on port ${port}`);
-    });
-  })
-  .catch((error) => {
-    console.log("MongoDB connection failed:", error.message);
-  });
+// Connect to MongoDB (pattern from the Mongoose docs)
+main().catch((err) => console.log(err));
+
+async function main() {
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log("MongoDB connected");
+}
+
+// Start the server (pattern from the Express docs)
+app.listen(port, () => {
+  console.log(`Expense tracker listening on port ${port}`);
+});
