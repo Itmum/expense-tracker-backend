@@ -87,9 +87,9 @@ app.post("/api/expenses", async (req, res) => {
   };
 
   // 3. Save it in MongoDB (like INSERT INTO expenses)
-  const result = await expensesCollection.insertOne(expense);
+  await expensesCollection.insertOne(expense);
 
-  res.status(201).json({ message: "Expense added", id: result.insertedId });
+  res.json({ message: "Expense added" });
 });
 
 // Connect to MongoDB
