@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -96,6 +96,12 @@ app.post("/api/expenses", async (req, res) => {
   await expensesCollection.insertOne(expense);
 
   res.json({ message: "Expense added" });
+});
+
+// DELETE: remove one expense by its id
+app.delete("/api/expenses/:id", async (req, res) => {
+  await expensesCollection.deleteOne({ _id: new ObjectId(req.params.id) });
+  res.json({ message: "Expense deleted" });
 });
 
 // Connect to MongoDB
